@@ -21,5 +21,14 @@ resource "aws_networkflowmonitor_monitor" "networkflowmonitor_monitors" {
       type       = remote_resource.value.type
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
